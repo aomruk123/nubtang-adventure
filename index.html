@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>เกมบ้านนับตังค์</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="เลือกเล่นเกมผจญภัย 50 ด่าน หรือเกมวิ่งแข่ง 1-2 คน">
+<meta name="description" content="เลือกเล่นเกมผจญภัย 50 ด่าน เกมวิ่งแข่ง หรือมินิเกม 1-2 คน">
 <meta name="theme-color" content="#ffd02e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&display=swap">
 <style>
@@ -13,16 +13,16 @@
 html,body{height:100%;margin:0;background:#ffd02e}
 body{display:flex;flex-direction:column;font:600 16px/1.35 Mali,"Noto Sans Thai",Thonburi,"Leelawadee UI",sans-serif;color:var(--ink)}
 h1{margin:0;text-align:center;font-size:clamp(24px,7vmin,44px);line-height:1.25;padding:max(8px,env(safe-area-inset-top)) 16px 8px}
-main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);min-height:0}
 a{position:relative;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end}
 canvas{position:absolute;inset:0;width:100%;height:100%}
-a div{position:relative;display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));color:#fff;background:#c2206a}
-a+a div{background:#0f559f}
-a span{flex:1}h2{margin:0;font-size:clamp(20px,5.6vmin,34px);line-height:1.25}p{margin:0;font-size:15px}
-b{flex:none;background:#ffd02e;color:var(--ink);font-size:18px;border-radius:16px;padding:10px 20px;box-shadow:0 5px 0 #c98f00}
+a div{position:relative;display:flex;align-items:center;gap:8px;padding:10px max(14px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));color:#fff;background:#c2206a}
+a+a div{background:#0f559f}a+a+a div{background:#5b34a8}
+a span{flex:1}h2{margin:0;font-size:clamp(19px,5vmin,32px);line-height:1.25}p{margin:0;font-size:14px}
+b{flex:none;background:#ffd02e;color:var(--ink);font-size:18px;border-radius:16px;padding:9px 16px;box-shadow:0 5px 0 #c98f00}
 a:active b{transform:translateY(4px);box-shadow:0 1px 0 #c98f00}
 a:focus-visible{outline:6px solid var(--ink);outline-offset:-6px}
-@media(orientation:portrait){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+@media(orientation:portrait){main{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -30,6 +30,7 @@ a:focus-visible{outline:6px solid var(--ink);outline-offset:-6px}
 <main>
 <a href="adventure.html"><canvas id="a"></canvas><div><span><h2>นับตังค์ผจญภัย</h2><p>50 ด่าน เล่นคนเดียว</p></span><b>เล่น</b></div></a>
 <a href="race.html"><canvas id="r"></canvas><div><span><h2>วิ่งแข่ง</h2><p>1 หรือ 2 คน กดย้ำๆ</p></span><b>เล่น</b></div></a>
+<a href="party.html"><canvas id="p"></canvas><div><span><h2>มินิเกม</h2><p>1 หรือ 2 คน 12 เกมสั้นๆ</p></span><b>เล่น</b></div></a>
 </main>
 <script>
 'use strict';
@@ -204,7 +205,7 @@ function txt(s,x,y,z,c,o,w=.2){g.font=`700 ${z}px Mali,"Noto Sans Thai",Thonburi
 
 /* ---------- the two pictures ---------- */
 let S=[];
-function size(){S=['a','r'].map(i=>{const c=$(i),[q,w,h]=fit(c);return{q,w,h:h-c.nextElementSibling.offsetHeight}});V.h=S[1].h/.98;makeCrowd()}
+function size(){S=['a','r','p'].map(i=>{const c=$(i),[q,w,h]=fit(c);return{q,w,h:h-c.nextElementSibling.offsetHeight}});V.h=S[1].h/.98;makeCrowd()}
 function adventure({q,w,h}){g=q;W=w;const y=h*.84,k=Math.min(h*.0046,w*.0034),z=k*30,cx=w*.47;
  const s=g.createLinearGradient(0,0,0,y);s.addColorStop(0,'#2f9fe6');s.addColorStop(1,'#c9f2ff');g.fillStyle=s;g.fillRect(0,0,w,h);ell(w*.84,h*.18,h*.12,h*.12,'#fff3b0');ell(w*.84,h*.18,h*.09,h*.09,'#ffd02e');
  [[.15,.2],[.55,.12],[.95,.38]].forEach(([a,b],i)=>{const x=((a*w+time*6)%(w+h*.4))-h*.1,r=h*.05;ell(x,h*b,r*1.7,r*.5,'#fff');ell(x-r*.5,h*b-r*.35,r*.65,r*.55,'#fff');ell(x+r*.4,h*b-r*.5,r*.8,r*.7,'#fff')});
@@ -217,8 +218,12 @@ function adventure({q,w,h}){g=q;W=w;const y=h*.84,k=Math.min(h*.0046,w*.0034),z=
 function race({q,w,h}){g=q;W=w;const H=h/.98,tr=H*.6,k=Math.min(H*.0041,w*.0032),px=time*150;backdrop(COURSE.day,w,H,px,.8);
  g.fillStyle='#e0603f';g.fillRect(0,tr,w,h);g.fillStyle='#d15233';rep(w,px,1,H*.7,x=>g.fillRect(x,tr,H*.35,h));g.fillStyle='#7ed069';g.fillRect(0,tr,w,H*.025);g.fillStyle='#fff';[.045,.205].forEach(a=>g.fillRect(0,tr+H*a,w,3));
  [['mae',.62,.76],['pa',.36,.94]].forEach(([id,x,y],i)=>{x=w*x+Math.sin(time*1.3+i*2.500)*w*.05;y*=H;ell(x,y,k*24,k*5,'#7a201150');for(let n=0;n<4;n++)line([[x-k*(80+(n*17+time*300)%30),y-k*(20+n*22)],[x-k*(36+(n*17+time*300)%30),y-k*(20+n*22)]],'#ffffffa0',k*2.2);person(id,x,y,k,{t:time+i,m:1,p:time*17+i*1.500})})}
+function party({q,w,h}){g=q;W=w;const H=h/.98,k=Math.min(H*.0042,w*.0030),y=H*.93;backdrop(COURSE.candy,w,H,time*12,1);g.fillStyle='#8a4f32';g.fillRect(0,H*.6,w,h);g.fillStyle='#7d452a';g.fillRect(0,H*.72,w,H*.07);g.fillRect(0,H*.87,w,H*.07);g.fillStyle='#ffc4de';g.fillRect(0,H*.6,w,H*.03);
+ const st=(x,yy,r,a)=>{const q=[];for(let i=0;i<10;i++){const z=i%2?r*.5:r,t=a-Math.PI/2+i*Math.PI/5;q.push([x+Math.cos(t)*z,yy+Math.sin(t)*z])}poly(q,'#2a1a4a');poly(q.map(p=>[x+(p[0]-x)*.76,yy+(p[1]-yy)*.76]),'#ffd02e')};
+ [-1,0,1].forEach(i=>st(w/2+i*k*46,H*(.2-(i?0:.05))+Math.sin(time*2.4+i)*k*4,k*(i?20:27),Math.sin(time*2+i)*.18));
+ [['mae',.27],['leo',.73]].forEach(([id,x],i)=>{ell(w*x,y,k*24,k*5,'#2a1a4a40');(id==='leo'?leo(w*x,y,k,{t:time+i,cheer:1}):person(id,w*x,y,k,{t:time+i,m:0,p:0,cheer:1}))})}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let last=0;
-function frame(t){const d=Math.min(.1,(t-last)/1000||0);last=t;if(!calm.matches||time<.5)time=calm.matches?.6:time+d;adventure(S[0]);race(S[1]);if(!calm.matches)requestAnimationFrame(frame)}
+function frame(t){const d=Math.min(.1,(t-last)/1000||0);last=t;if(!calm.matches||time<.5)time=calm.matches?.6:time+d;adventure(S[0]);race(S[1]);party(S[2]);if(!calm.matches)requestAnimationFrame(frame)}
 const again=()=>{size();if(calm.matches)frame(0)};addEventListener('resize',again);size();requestAnimationFrame(frame);if(document.fonts)document.fonts.ready.then(again);
 </script>
 </body>
