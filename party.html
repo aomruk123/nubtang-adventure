@@ -247,10 +247,10 @@ function podium(dt){bigs.forEach(([q,w,h],s)=>{g=q;g.clearRect(0,0,w,h);const cx
 
 
 /* ---------- match flow: intro -> go -> play -> done -> ... -> final ---------- */
-const NEED=3,cv=$('cv');let W=0,H=0,ctx=null,V={k:1,h:0},crowd=[];
+let NEED=3,ONE='';const cv=$('cv');let W=0,H=0,ctx=null,V={k:1,h:0},crowd=[];
 function begin(){R={ids:[...save.pick],stars:[0,0],bag:[],st:'',t:0,fx:[],shake:0,win:-1,d:null,g:null,ready:[0,0],msg:'',mt:0};$('pick').hidden=true;$('race').hidden=false;$('res').hidden=true;$('mash').hidden=false;$('m2').hidden=save.solo;size();next()}
 function home(){R=null;held.clear();[0,1].forEach(i=>press(i,false));$('race').hidden=true;$('pick').hidden=false;size();choose()}
-function next(){if(!R.bag.length){R.bag=Object.keys(GAMES).sort(()=>Math.random()-.5);if(R.last===R.bag[0])R.bag.push(R.bag.shift())}start(R.bag.shift())}
+function next(){if(ONE)return start(ONE);if(!R.bag.length){R.bag=Object.keys(GAMES).sort(()=>Math.random()-.5);if(R.last===R.bag[0])R.bag.push(R.bag.shift())}start(R.bag.shift())}
 function start(id){R.last=id;R.g=GAMES[id];R.d={};R.g.init(R.d);R.st='intro';R.t=0;R.win=-1;R.ready=[0,0];R.fx=[];R.mt=0;$('card').hidden=false;$('gn').textContent=R.g.name;$('gh').textContent=R.g.how;label('พร้อม!');chips();sfx.card()}
 const label=s=>['m1','m2'].forEach(i=>$(i).querySelector('em').textContent=s);
 function chips(){[0,1].forEach(i=>{$('c'+i).textContent=WHO[R.ids[i]].name+(R.ready[i]?' พร้อมแล้ว':' รออยู่');$('c'+i).className=R.ready[i]?'ok':''})}
@@ -502,6 +502,8 @@ addEventListener('resize',size);
 /* ---------- loop ---------- */
 let last=0,acc=0;
 function frame(t){const d=Math.min(.1,(t-last)/1000||0);last=t;time+=d;if(R){acc+=d;while(R&&acc>=1/60){acc-=1/60;step(1/60)}music();if(R)render()}else podium(d);requestAnimationFrame(frame)}
+// party.html?game=tug plays just that one game, first to two stars
+{const q=new URLSearchParams(location.search).get('game');if(q&&Object.hasOwn(GAMES,q)){ONE=q;NEED=2;document.title=GAMES[q].name;document.querySelector('h1').textContent=GAMES[q].name;$('cn').textContent='ใครได้ 2 ดาวก่อนชนะ'}}
 sndIcon();choose();size();requestAnimationFrame(frame);
 if(document.fonts)document.fonts.ready.then(()=>!R&&size());
 </script>
